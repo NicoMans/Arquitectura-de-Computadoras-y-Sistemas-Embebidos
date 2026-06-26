@@ -28,7 +28,7 @@ wifi.active(True)
 e = espnow.ESPNow()
 e.active(True)
 
-# matriz NxN, cada byte corresponde a una fila
+# Verifica que se hayan recibido los 8 bytes que representan la imagen.
 lista = [
     0,  ### 0 0 0 0 0 0 0 0
     126,  # 0 1 1 1 1 1 1 0
@@ -66,17 +66,15 @@ def actualizar_matriz(numero_fila):
     global lista
 
     byte_filas = 1 << numero_fila
-    byte_columnas = (~lista[numero_fila]) & 0xFF   # si necesito invertir
+    byte_columnas = (~lista[numero_fila]) & 0xFF
     enviar_16bits(byte_filas, byte_columnas)
 
 
 def actualizar_lista():
     global lista
-    #print("aca")
+
     host, msg = e.recv(0)
 
-    #msg = False
-    
     if msg:
         print("msg llego")
         # verificamos que se nos mando los N bytes correspondientes a las filas
@@ -86,15 +84,11 @@ def actualizar_lista():
             print("matriz recibida:")
             print(lista)
 
-
-print("main")
-
 # bucle principal
 while True:
     actualizar_lista()
 
     for fila in range(N):
-        #print("for")
         actualizar_matriz(fila)
 
         time.sleep_us(500)

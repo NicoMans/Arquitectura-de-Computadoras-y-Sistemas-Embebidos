@@ -40,7 +40,7 @@ peer = b"\xe0\x72\xa1\x72\x27\x50"  # direccion mac del receptor
 e.add_peer(peer)
 
 
-# Funciones HTMl:
+# Funcion HTMl:
 def generar_html():
     html = """
     <!DOCTYPE html>
